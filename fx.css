@@ -1,0 +1,20 @@
+/* 5번 시안 화면 효과: 마우스를 올렸을 때의 반응. 등장 효과는 fx.js */
+/* 올라가는 숫자: 자릿수가 늘어도 옆 글자가 밀리지 않게 함 */
+.cu{display:inline-grid;justify-items:end;font-variant-numeric:tabular-nums}
+.cu:after{content:attr(data-end);height:0;overflow:hidden;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+.hd{transition:box-shadow .25s}.hd.up{box-shadow:0 6px 20px rgba(11,42,51,.08)}
+.btn{transition:background .15s,border-color .15s,color .15s,scale .15s}.btn:active,.hn:active,.arr:active{scale:.96}
+.wall{transition:translate .5s ease-out}
+.app-s li{transition:transform .25s ease-out,box-shadow .25s}
+.how li,.info.tint li a{transition:translate .25s,box-shadow .25s,color .15s}
+.ban a{overflow:hidden}.ban a>img{transition:scale .45s}
+.tile{transition:box-shadow .15s,translate .25s}.tile svg{transition:scale .25s}
+@media(hover:hover){
+.tiles a:hover .tile{translate:0 -5px}.tiles a:hover .tile svg{scale:1.1}
+.ban a:hover>img{scale:1.04}
+.how li:hover{translate:0 -6px;box-shadow:0 14px 32px rgba(11,42,51,.13)}
+.app-s li:hover{box-shadow:0 16px 36px rgba(11,42,51,.15)}
+.info.tint li a:hover{translate:6px 0;box-shadow:0 10px 26px rgba(11,42,51,.12)}
+.cards .row:hover{box-shadow:0 12px 28px rgba(11,42,51,.14)}
+}}
