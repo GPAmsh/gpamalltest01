@@ -1,0 +1,23 @@
+/* 1:1 문의 팝업 (voc.js가 만듦) */
+.voc{position:fixed;inset:0;width:min(480px,100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:0;overflow:auto;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(11,42,51,.28)}
+.voc::backdrop{background:rgba(11,42,51,.45)}
+.voc form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px 28px 28px}
+.voc form>*{grid-column:1/-1;min-width:0}.voc .half{grid-column:auto}
+.voc header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
+.voc h2{font-size:24px}.voc header p{margin-top:2px;font-size:15px;color:var(--sub)}
+.voc .x{flex:none;width:44px;height:44px;margin:-8px -12px 0 0;display:grid;place-items:center;border-radius:10px;color:var(--sub)}.voc .x:hover{background:var(--soft);color:var(--ink)}
+html:has(.voc[open]){overflow:hidden;scrollbar-gutter:stable}
+.voc :where(input:not([type=checkbox]),select,textarea){display:block;width:100%;height:50px;padding:0 16px;border:1px solid #cfd8da;border-radius:10px;background-color:var(--soft);font-size:16px;color:var(--ink)}
+.voc textarea{font-family:inherit;letter-spacing:inherit;height:104px;padding:13px 16px;line-height:1.5;resize:vertical}
+.voc select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+.voc ::placeholder,.voc select:has(option[value=""]:checked){color:#5f7076;opacity:1}.voc option{color:var(--ink)}
+.voc :is(input,select,textarea):focus{outline:3px solid var(--lime);outline-offset:0;border-color:var(--accent);background-color:#fff}
+.voc [aria-invalid=true]{border-color:#c62f2f!important}
+.voc .er{margin-top:5px;font-size:14px;color:#b52626}
+.voc .ag{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:10px;background:var(--soft);font-size:15px;font-weight:500;cursor:pointer}.voc .ag input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.voc ul{font-size:13px;line-height:1.6;color:var(--sub)}.voc li{padding-left:12px;text-indent:-12px}
+.voc .btn{width:100%;min-height:54px;font-size:17px}.voc .done{padding:12px 16px;background:var(--soft);font-size:15px}
+/* 오른쪽 사이드바에서 열면 이미지처럼 사이드바 바로 왼쪽에 붙음 */
+@media(min-width:1421px){.voc.by{margin:auto 0 auto auto;right:var(--vr,124px)}}
+@media(max-width:480px){.voc form{padding:20px 18px 20px;gap:10px}}
+@media(prefers-reduced-motion:no-preference){.voc[open]{animation:voc .28s cubic-bezier(.2,.7,.2,1)}@keyframes voc{from{transform:translateY(16px)}}}
